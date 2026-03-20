@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intent-Based Semantic Search Engine</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --success-color: #4cc9f0;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            padding: 10px 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .search-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+        
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            background: transparent;
+        }
+        
+        .search-box button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box button:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        .intent-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin: 20px 0;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .result-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .result-score {
+            background: var(--success-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .metadata-tag {
+            background: var(--light-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 5px;
+            display: inline-block;
+            font-size: 12px;
+            color: var(--dark-color);
+        }
+        
+        .suggestions-box {
+            background: white;
+            border-radius: 15px;
+            margin-top: 5px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .suggestion-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .suggestion-item:hover {
+            background: var(--light-color);
+            padding-left: 30px;
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .search-options {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 20px 0;
+            color: white;
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="search-container">
+            <h1 class="text-center text-white mb-5">
+                <i class="fas fa-search"></i> 
+                Intent-Based Semantic Search
+            </h1>
+            
+            <!-- Search Box -->
+            <div class="search-box d-flex align-items-center">
+                <input type="text" 
+                       id="searchInput" 
+                       placeholder="Ask me anything..." 
+                       autocomplete="off">
+                <button id="searchButton">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            
+            <!-- Suggestions -->
+            <div class="suggestions-box" id="suggestionsBox"></div>
+            
+            <!-- Search Options -->
+            <div class="search-options d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <span class="me-2">Use Intent</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="useIntent" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="me-2">Hybrid Search</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="useHybrid">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner-border text-light" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            
+            <!-- Intent Display -->
+            <div id="intentDisplay" class="text-center"></div>
+            
+            <!-- Results Container -->
+            <div id="resultsContainer" class="mt-4"></div>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            let searchTimeout;
+            
+            // Check if server is running
+            $.ajax({
+                url: '/api/health',
+                method: 'GET',
+                success: function(response) {
+                    console.log('Server is running:', response);
+                },
+                error: function(error) {
+                    console.error('Server error:', error);
+                    $('#resultsContainer').html(`
+                        <div class="error-message">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Cannot connect to server. Please make sure the server is running.
+                        </div>
+                    `);
+                }
+            });
+            
+            // Search function
+            function performSearch() {
+                const query = $('#searchInput').val().trim();
+                if (!query) {
+                    alert('Please enter a search query');
+                    return;
+                }
+                
+                const useIntent = $('#useIntent').is(':checked');
+                const useHybrid = $('#useHybrid').is(':checked');
+                
+                // Show loading
+                $('#loadingSpinner').show();
+                $('#resultsContainer').empty();
+                $('#intentDisplay').empty();
+                $('#suggestionsBox').hide();
+                
+                // Make API call
+                $.ajax({
+                    url: '/api/search',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        query: query,
+                        top_k: 10,
+                        use_intent: useIntent,
+                        use_hybrid: useHybrid
+                    }),
+                    success: function(response) {
+                        $('#loadingSpinner').hide();
+                        console.log('Search response:', response);
+                        
+                        // Display intent
+                        if (response.intent) {
+                            const confidence = (response.intent.confidence * 100).toFixed(1);
+                            $('#intentDisplay').html(`
+                                <div class="intent-badge">
+                                    <i class="fas fa-robot"></i>
+                                    Intent: ${response.intent.primary} 
+                                    (${confidence}% confidence)
+                                </div>
+                            `);
+                        }
+                        
+                        // Display results
+                        const results = response.results;
+                        if (!results || results.length === 0) {
+                            $('#resultsContainer').html(`
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i>
+                                    No results found for "${query}"
+                                </div>
+                            `);
+                        } else {
+                            let html = '';
+                            results.forEach((result, index) => {
+                                const score = (result.score * 100).toFixed(1);
+                                const title = result.metadata?.title || `Result ${index + 1}`;
+                                
+                                html += `
+                                    <div class="result-card">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <h5>${title}</h5>
+                                            <span class="result-score">
+                                                Score: ${score}%
+                                            </span>
+                                        </div>
+                                        <p class="mt-3">${result.text}</p>
+                                        <div class="mt-3">
+                                            ${Object.entries(result.metadata || {}).map(([key, value]) => 
+                                                `<span class="metadata-tag">
+                                                    <i class="fas fa-tag"></i> ${key}: ${value}
+                                                </span>`
+                                            ).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                            $('#resultsContainer').html(html);
+                        }
+                    },
+                    error: function(error) {
+                        $('#loadingSpinner').hide();
+                        console.error('Search error:', error);
+                        let errorMsg = 'Unknown error occurred';
+                        if (error.responseJSON && error.responseJSON.error) {
+                            errorMsg = error.responseJSON.error;
+                        }
+                        $('#resultsContainer').html(`
+                            <div class="error-message">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                Error: ${errorMsg}
+                            </div>
+                        `);
+                    }
+                });
+            }
+            
+            // Search on button click
+            $('#searchButton').click(performSearch);
+            
+            // Search on enter key
+            $('#searchInput').keypress(function(e) {
+                if (e.which == 13) {
+                    performSearch();
+                }
+            });
+            
+            // Autocomplete suggestions
+            $('#searchInput').on('input', function() {
+                const query = $(this).val().trim();
+                
+                clearTimeout(searchTimeout);
+                
+                if (query.length < 2) {
+                    $('#suggestionsBox').hide();
+                    return;
+                }
+                
+                searchTimeout = setTimeout(function() {
+                    $.ajax({
+                        url: '/api/suggest',
+                        method: 'GET',
+                        data: { q: query, limit: 5 },
+                        success: function(response) {
+                            if (response.suggestions && response.suggestions.length > 0) {
+                                let html = '';
+                                response.suggestions.forEach(suggestion => {
+                                    html += `<div class="suggestion-item">${suggestion}</div>`;
+                                });
+                                $('#suggestionsBox').html(html).show();
+                            } else {
+                                $('#suggestionsBox').hide();
+                            }
+                        },
+                        error: function() {
+                            $('#suggestionsBox').hide();
+                        }
+                    });
+                }, 300);
+            });
+            
+            // Hide suggestions when clicking outside
+            $(document).click(function(e) {
+                if (!$(e.target).closest('#searchInput, #suggestionsBox').length) {
+                    $('#suggestionsBox').hide();
+                }
+            });
+            
+            // Use suggestion when clicked
+            $(document).on('click', '.suggestion-item', function() {
+                $('#searchInput').val($(this).text());
+                $('#suggestionsBox').hide();
+                performSearch();
+            });
+            
+            // Example queries rotation
+            const exampleQueries = [
+                "Eiffel Tower location",
+                "How to make pasta",
+                "iPhone vs Samsung",
+                "Best restaurants in New York",
+                "What is climate change"
+            ];
+            
+            let exampleIndex = 0;
+            setInterval(() => {
+                exampleIndex = (exampleIndex + 1) % exampleQueries.length;
+                $('#searchInput').attr('placeholder', 
+                    `Try: ${exampleQueries[exampleIndex]}...`);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

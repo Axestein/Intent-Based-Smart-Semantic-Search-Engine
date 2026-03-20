@@ -1,0 +1,89 @@
+[
+    {
+        "text": "The Eiffel Tower is located in Paris, France. It was built in 1889 and stands 330 meters tall. It's one of the most famous landmarks in the world.",
+        "metadata": {
+            "title": "Eiffel Tower Facts",
+            "category": "landmarks",
+            "location": "Paris, France",
+            "date": "1889",
+            "type": "factual"
+        }
+    },
+    {
+        "text": "How to make authentic Italian pasta: 1. Bring a large pot of water to boil. 2. Add salt generously. 3. Add pasta and cook according to package instructions. 4. Save some pasta water before draining. 5. Toss with your favorite sauce.",
+        "metadata": {
+            "title": "Pasta Cooking Guide",
+            "category": "recipes",
+            "type": "how_to",
+            "difficulty": "easy"
+        }
+    },
+    {
+        "text": "iPhone 15 Pro vs Samsung S24 Ultra comparison: Both are flagship phones with excellent cameras. iPhone has better video recording and ecosystem integration. Samsung has better zoom capabilities and display customization. Battery life is similar on both.",
+        "metadata": {
+            "title": "iPhone vs Samsung",
+            "category": "technology",
+            "type": "comparison"
+        }
+    },
+    {
+        "text": "Best restaurants in New York City: 1. Eleven Madison Park - Fine dining, 2. Katz's Delicatessen - Classic deli, 3. Levain Bakery - Best cookies, 4. Peter Luger - Steakhouse, 5. Momofuku Ko - Innovative cuisine.",
+        "metadata": {
+            "title": "NYC Restaurant Guide",
+            "category": "food",
+            "location": "New York City",
+            "type": "recommendation"
+        }
+    },
+    {
+        "text": "Climate change refers to long-term shifts in temperatures and weather patterns. Human activities have been the main driver of climate change, primarily due to burning fossil fuels like coal, oil and gas.",
+        "metadata": {
+            "title": "Climate Change Definition",
+            "category": "environment",
+            "type": "definition"
+        }
+    },
+    {
+        "text": "Breaking news: Scientists discover new exoplanet in habitable zone. The planet, named Kepler-452b, is about 1,400 light-years away and has conditions that could support life.",
+        "metadata": {
+            "title": "Exoplanet Discovery",
+            "category": "science",
+            "date": "2024-01-15",
+            "type": "news"
+        }
+    },
+    {
+        "text": "The Great Wall of China is a series of fortifications built along the historical borders of China. It was built to protect Chinese states from invasions. Construction started in the 7th century BC.",
+        "metadata": {
+            "title": "Great Wall History",
+            "category": "history",
+            "location": "China",
+            "type": "factual"
+        }
+    },
+    {
+        "text": "Python programming tutorial: Learn Python basics including variables, data types, loops, and functions. Perfect for beginners who want to start coding.",
+        "metadata": {
+            "title": "Python Tutorial",
+            "category": "programming",
+            "type": "how_to",
+            "difficulty": "beginner"
+        }
+    },
+    {
+        "text": "Top 10 movies of 2024: 1. Dune: Part Two, 2. Furiosa, 3. Deadpool 3, 4. Joker: Folie à Deux, 5. Kingdom of the Planet of the Apes, 6. The Fall Guy, 7. Challengers, 8. Civil War, 9. Bob Marley: One Love, 10. Ghostbusters: Frozen Empire.",
+        "metadata": {
+            "title": "Best Movies 2024",
+            "category": "entertainment",
+            "type": "recommendation"
+        }
+    },
+    {
+        "text": "Meditation guide for beginners: Find a quiet place, sit comfortably, focus on your breath, start with 5-10 minutes daily, be consistent. Benefits include reduced stress and better focus.",
+        "metadata": {
+            "title": "Meditation Basics",
+            "category": "wellness",
+            "type": "how_to"
+        }
+    }
+]

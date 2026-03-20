@@ -1,0 +1,25 @@
+# Core NLP - Updated versions for Python 3.12 compatibility
+transformers==4.44.0
+torch==2.5.1  # Updated to latest stable version
+sentence-transformers==3.0.1
+spacy==3.7.5
+
+# Search & Indexing
+faiss-cpu==1.8.0  # Updated for Windows compatibility
+scikit-learn==1.5.0
+
+# Web Framework
+flask==3.0.3
+flask-cors==4.0.1
+
+# Data Processing
+pandas==2.2.2
+numpy==1.26.4  # Stable version for Windows
+
+# Utilities
+python-dotenv==1.0.1
+tqdm==4.66.5
+requests==2.32.3
+
+# Optional: For better performance on Windows
+joblib==1.4.2
