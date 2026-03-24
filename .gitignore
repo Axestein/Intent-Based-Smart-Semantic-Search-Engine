@@ -5,40 +5,39 @@ __pycache__/
 *.so
 .Python
 venv/
-env/
 ENV/
-env.bak/
-venv.bak/
-pythonenv.*
-*.egg
-*.egg-info/
-dist/
-build/
-.eggs/
-pip-log.txt
-pip-delete-this-directory.txt
-.pytest_cache/
-.coverage
-.coverage.*
-htmlcov/
-nosetests.xml
-coverage.xml
-*.cover
-*.py,cover
-.tox/
-.mypy_cache/
-.dmypy.json
-dmypy.json
-.pyre/
-.pytype/
-cython_debug/
-
-# Virtual Environment
-venv/
 env/
-.env
 .venv
-virtualenv/
+pythonenv.*
+
+# Virtual Environment - CRITICAL
+venv/
+venv/*
+venv/**/*
+!venv/README.md
+
+# Large model files
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.pt
+models/**/*.pth
+models/**/*.onnx
+models/**/*.h5
+models/**/*.pb
+models/**/*.pkl
+models/search_index.faiss
+models/search_index.pkl
+models/intent_classifier/*.safetensors
+models/intent_classifier/*.bin
+models/intent_classifier/*.pt
+
+# Cache directories
+.huggingface/
+.cache/
+.transformers_cache/
+torch_cache/
+~/.cache/huggingface/
+**/.cache/
 
 # IDE
 .vscode/
@@ -47,158 +46,75 @@ virtualenv/
 *.swo
 *~
 .DS_Store
-.project
-.pydevproject
-.settings/
-.workspace
-*.sublime-*
-
-# Jupyter Notebooks
-.ipynb_checkpoints/
-*.ipynb
-!example.ipynb
-
-# Model files (large files)
-models/**/*.safetensors
-models/**/*.bin
-models/**/*.pt
-models/**/*.pth
-models/**/*.onnx
-models/**/*.h5
-models/**/*.hdf5
-models/**/*.pb
-models/**/*.pkl
-models/search_index.faiss
-models/search_index.pkl
-
-# Cache directories
-.huggingface/
-.cache/
-*.cache
-.transformers_cache/
-torch_cache/
-
-# Data files (large or sensitive)
-data/*.csv
-data/*.json
-!data/sample_documents.json
-data/*.parquet
-data/*.feather
-data/*.pickle
-data/*.pkl
-data/raw/
-data/processed/
-data/external/
 
 # Logs
-logs/
 *.log
-log.txt
-error.log
-access.log
+logs/
 
-# Flask
-instance/
-.webassets-cache
-.flaskenv
-
-# Docker
-.dockerignore
-Dockerfile
-docker-compose.yml
-*.pid
-
-# Environment variables
+# Environment
 .env
 .env.local
-.env.production
-.env.development
-.env.test
+.env.*
+.flaskenv
 
-# Database
-*.db
-*.sqlite
-*.sqlite3
-*.db-journal
+# Python eggs and builds
+*.egg-info/
+dist/
+build/
+*.egg
 
-# OS
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS files
 Thumbs.db
-*.bak
 desktop.ini
-
-# Testing
-.pytest_cache/
-.mypy_cache/
-.tox/
-htmlcov/
-*.cover
-.cache
-test-results/
-
-# Documentation
-docs/_build/
-site/
+.DS_Store
 
 # Temporary files
-tmp/
-temp/
 *.tmp
 *.temp
+*.bak
 *.swp
 *.swo
 *~
 ~$*
 
-# IDE specific
-.vscode/
+# PyCharm
 .idea/
 *.iml
-.project
-.classpath
-.settings/
+*.iws
+.idea_modules/
 
-# API keys and secrets
-*.key
-*.pem
-*.crt
-secrets/
-credentials.json
-client_secret.json
+# VSCode
+.vscode/
+.history/
 
-# Elasticsearch
-elasticsearch/
-data/elasticsearch/
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
 
-# FAISS index backups
-models/search_index.faiss.bak
-models/search_index.pkl.bak
-
-# Keep sample data but ignore actual data
+# Data files (large)
+data/*.csv
+data/*.parquet
+data/*.feather
+data/*.pkl
+data/*.pickle
+data/*.db
+data/*.sqlite
+data/*.sqlite3
 !data/sample_documents.json
 !data/README.md
 
-# Keep small model files but ignore large ones
+# Specific folders to ignore completely
+models/
 !models/README.md
-models/intent_classifier/*.json
-models/intent_classifier/*.txt
-!models/intent_classifier/config.json
-!models/intent_classifier/special_tokens_map.json
-!models/intent_classifier/tokenizer_config.json
-!models/intent_classifier/vocab.txt
-models/intent_classifier/*.safetensors
-models/intent_classifier/*.bin
-models/intent_classifier/*.pt
-
-# Exclude training scripts but keep them in repo
-scripts/__pycache__/
-scripts/*.pyc
-
-# Exclude large checkpoint files
-**/*.ckpt
-**/*.checkpoint
+data/raw/
+data/processed/
+logs/
+tmp/
+temp/
