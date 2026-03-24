@@ -7,7 +7,7 @@
 
 A powerful semantic search engine that understands user intent and delivers context-aware results using state-of-the-art NLP models.
 
-![Search Demo](screenshots/search_demo.png) <!-- You'll add this later -->
+<img width="1776" height="891" alt="Screenshot (903)" src="https://github.com/user-attachments/assets/d5df1e31-6e50-4cf7-8cfe-7f83df4fc0c9" />
 
 ## 📋 Table of Contents
 - [Overview](#overview)
@@ -88,25 +88,26 @@ faiss-cpu==1.8.0          # Vector similarity search
 flask==3.0.3              # Web server
 scikit-learn==1.3.2       # Label encoding & utilities
 
-📦 Installation
-Prerequisites
-Python 3.9 or higher
+````md
+# 📦 Installation
 
-pip package manager
+## Prerequisites
+- Python 3.9 or higher  
+- pip package manager  
+- Git  
+- 4GB+ RAM (8GB recommended)  
 
-Git
+## Step-by-Step Setup
 
-4GB+ RAM (8GB recommended)
-
-Step-by-Step Setup
-Clone the repository
-
-bash
+### 1. Clone the Repository
+```bash
 git clone https://github.com/yourusername/intent-semantic-search.git
 cd intent-semantic-search
-Create virtual environment
+````
 
-bash
+### 2. Create Virtual Environment
+
+```bash
 # Windows
 python -m venv venv
 venv\Scripts\activate
@@ -114,19 +115,25 @@ venv\Scripts\activate
 # Linux/Mac
 python3 -m venv venv
 source venv/bin/activate
-Install dependencies
+```
 
-bash
+### 3. Install Dependencies
+
+```bash
 pip install --upgrade pip
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
-Train the intent classifier (optional - pre-trained model included)
+```
 
-bash
+### 4. Train the Intent Classifier (Optional - Pre-trained model included)
+
+```bash
 python train_intent_improved.py
-Run the application
+```
 
-bash
+### 5. Run the Application
+
+```bash
 # Option 1: Full version with all features
 python app_integrate.py
 
@@ -135,69 +142,104 @@ python app_minimal.py
 
 # Option 3: Using the start script
 python start.py
-Open your browser
+```
 
-text
+### 6. Open in Browser
+
+```
 http://localhost:5000
-🚀 Usage
-Web Interface
-Type your query in the search box
+```
 
-Toggle "Use Intent" to enable/disable intent-based ranking
+---
 
-Toggle "Hybrid Search" to combine semantic + keyword search
+# 🚀 Usage
 
-View results with intent badges and confidence scores
+## Web Interface
 
-Example Queries to Try
-text
+* Type your query in the search box
+* Toggle **"Use Intent"** to enable/disable intent-based ranking
+* Toggle **"Hybrid Search"** to combine semantic + keyword search
+* View results with intent badges and confidence scores
+
+## Example Queries to Try
+
+```
 🔍 "How to make pasta"           → Shows how_to intent, cooking results
-🔍 "iPhone vs Samsung"            → Shows comparison intent, tech results
+🔍 "iPhone vs Samsung"           → Shows comparison intent, tech results
 🔍 "Best restaurants in New York" → Shows recommendation + location
 🔍 "Eiffel Tower location"        → Shows factual/location intent
 🔍 "What is climate change?"      → Shows definition intent
-API Usage
-Search Endpoint
-bash
+```
+
+---
+
+# 📡 API Usage
+
+## Search Endpoint
+
+```bash
 curl -X POST http://localhost:5000/api/search \
   -H "Content-Type: application/json" \
   -d '{"query": "how to make pasta", "use_intent": true}'
-Intent Classification Only
-bash
+```
+
+## Intent Classification Only
+
+```bash
 curl -X POST http://localhost:5000/api/intent \
   -H "Content-Type: application/json" \
   -d '{"query": "best pizza near me"}'
-Health Check
-bash
+```
+
+## Health Check
+
+```bash
 curl http://localhost:5000/api/health
-📸 Screenshots
-<!-- Add your screenshots here -->
-Search Interface
-https://screenshots/search_interface.png
+```
+
+---
+
+# 📸 Screenshots
+
+### Search Interface
+
 Main search interface with intent toggle
+<img width="1827" height="894" alt="Screenshot (900)" src="https://github.com/user-attachments/assets/c4ab137e-13c7-4b19-8ae5-62c842db4e44" />
 
-Intent Classification
-https://screenshots/intent_detection.png
+### Intent Classification
+
 Intent detected with confidence score
+<img width="1828" height="878" alt="Screenshot (902)" src="https://github.com/user-attachments/assets/27fb92b4-541b-44b6-96be-cc8ceb7b7d02" />
 
-Search Results
-https://screenshots/search_results.png
+### Search Results
+
 Semantic search results with metadata
+<img width="1776" height="891" alt="Screenshot (903)" src="https://github.com/user-attachments/assets/56999513-78d1-47bc-8703-9e30ac4430b4" />
 
-Comparison Query
-https://screenshots/comparison.png
+### Comparison Query
+
 Comparison intent with boosted results
+<img width="1920" height="1080" alt="Screenshot (904)" src="https://github.com/user-attachments/assets/be453253-b9e7-494a-86c4-9f71280e20c5" />
 
-📚 API Documentation
-Endpoints
-Method	Endpoint	Description	Parameters
-GET	/	Web interface	-
-POST	/api/search	Perform search	query, top_k, use_intent, use_hybrid
-GET	/api/suggest	Get suggestions	q (query), limit
-POST	/api/intent	Classify intent only	query
-GET	/api/health	Health check	-
-Response Format
-json
+---
+
+# 📚 API Documentation
+
+## Endpoints
+
+| Method | Endpoint       | Description          | Parameters                           |
+| ------ | -------------- | -------------------- | ------------------------------------ |
+| GET    | `/`            | Web interface        | -                                    |
+| POST   | `/api/search`  | Perform search       | query, top_k, use_intent, use_hybrid |
+| GET    | `/api/suggest` | Get suggestions      | q (query), limit                     |
+| POST   | `/api/intent`  | Classify intent only | query                                |
+| GET    | `/api/health`  | Health check         | -                                    |
+
+---
+
+## Response Format
+
+```json
 {
   "query": "how to make pasta",
   "intent": {
@@ -222,44 +264,56 @@ json
     "search_type": "semantic"
   }
 }
-🧠 Model Training
-Intent Classifier
-The intent classifier is fine-tuned from bert-base-uncased on ~80 examples across 10 intent categories.
+```
 
-python
-# Training command
+---
+
+# 🧠 Model Training
+
+## Intent Classifier
+
+The intent classifier is fine-tuned from `bert-base-uncased` on ~80 examples across 10 intent categories.
+
+### Training Command
+
+```bash
 python train_intent_improved.py
-Training Data Structure
-json
+```
+
+### Training Data Structure
+
+```json
 [
   {"query": "How to make pasta", "intent": "how_to"},
   {"query": "iPhone vs Samsung", "intent": "comparison"},
   {"query": "What is AI?", "intent": "definition"}
 ]
-Model Performance
-After 10 epochs of training:
+```
 
-Training loss: ~1.5
+### Model Performance
 
-Intent detection accuracy: ~85% on test queries
+* Training loss: ~1.5
+* Intent detection accuracy: ~85% on test queries
+* Confidence scores >0.7 for clear intents
 
-Confidence scores >0.7 for clear intents
+---
 
-📁 Project Structure
-text
+# 📁 Project Structure
+
+```text
 intent-semantic-search/
 ├── api/
 │   └── app.py                 # Flask application
 ├── src/
-│   ├── intent_classifier.py    # Intent classification module
-│   ├── search_engine.py        # Main orchestrator
-│   └── semantic_search.py      # FAISS search engine
+│   ├── intent_classifier.py  # Intent classification module
+│   ├── search_engine.py      # Main orchestrator
+│   └── semantic_search.py    # FAISS search engine
 ├── templates/
-│   └── index.html              # Web interface
+│   └── index.html            # Web interface
 ├── data/
-│   └── sample_documents.json    # 10 sample documents
+│   └── sample_documents.json # Sample documents
 ├── models/
-│   ├── intent_classifier/       # Trained model configs
+│   ├── intent_classifier/    # Trained model configs
 │   └── README.md
 ├── scripts/
 │   └── train_intent_model.py
@@ -268,42 +322,62 @@ intent-semantic-search/
 ├── .gitignore
 ├── .gitattributes
 ├── requirements.txt
-├── app_integrate.py            # Integrated version
-├── app_minimal.py              # Minimal version
-├── train_intent_improved.py    # Training script
-├── start.py                     # Launcher
+├── app_integrate.py          # Integrated version
+├── app_minimal.py            # Minimal version
+├── train_intent_improved.py  # Training script
+├── start.py                  # Launcher
 └── README.md
+```
 
-🤝 Contributing
-Contributions are welcome! Please feel free to submit a Pull Request.
+---
 
-Fork the repository
+# 🤝 Contributing
 
-Create your feature branch (git checkout -b feature/AmazingFeature)
+Contributions are welcome! Please follow these steps:
 
-Commit your changes (git commit -m 'Add some AmazingFeature')
+1. Fork the repository
+2. Create your feature branch
 
-Push to the branch (git push origin feature/AmazingFeature)
+   ```bash
+   git checkout -b feature/AmazingFeature
+   ```
+3. Commit your changes
 
-Open a Pull Request
+   ```bash
+   git commit -m "Add some AmazingFeature"
+   ```
+4. Push to the branch
 
-📄 License
+   ```bash
+   git push origin feature/AmazingFeature
+   ```
+5. Open a Pull Request
+
+---
+
+# 📄 License
+
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-🙏 Acknowledgments
+---
 
-Hugging Face for Transformers library
+# 🙏 Acknowledgments
 
-Sentence-Transformers team
+* Hugging Face (Transformers library)
+* Sentence-Transformers
+* Facebook AI (FAISS)
+* Flask community
 
-Facebook AI for FAISS
+---
 
-Flask community
+# 📧 Contact
 
-📧 Contact
-Your Name - @Axestein - adityandmb@gmail.com
+**Your Name**
+GitHub: [@Axestein](https://github.com/Axestein)
+Email: [adityandmb@gmail.com](mailto:adityandmb@gmail.com)
 
-Project Link: https://github.com/Axestein/intent-semantic-search
+```
+```
 
 first activate venv 
 python train_intent_improved.py (already model is their so no need to train again also file name is train_intent.py)
